@@ -13,7 +13,8 @@ Paper: "Privileged Sensing Scaffolds Reinforcement Learning" (ICLR 2024 Spotligh
 ### Git & Deployment (ALWAYS follow this order)
 1. Make all code changes **locally** (never edit on the server directly)
 2. Commit with `git add -A && git commit -m "<message>"`
-3. Sync to server: `rsync -av --exclude='.git' --exclude='__pycache__' --exclude='*.pyc' --exclude='logdir' --exclude='.DS_Store' /Users/sayaza/Documents/Study/1029/scaffolder/ azhang@149:/home/azhang/scaffolder/`
+3. Sync to server: `rsync -av --exclude-from='.rsync-exclude' /Users/sayaza/Documents/Study/1029/scaffolder/ azhang@149:/home/azhang/scaffolder/`
+   (`.rsync-exclude` excludes `CLAUDE.md`, `.claude/`, `.venv/`, `logdir/`, `wandb/`, `__pycache__/`, `.DS_Store`)
 4. Run on server: `ssh 149 "cd /home/azhang/scaffolder && source .venv/bin/activate && ..."`
 
 ### Server Environment

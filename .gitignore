@@ -10,3 +10,5 @@ wandb/
 .vscode/
 logdir/
 .DS_Store
+.claude/
+.venv/
