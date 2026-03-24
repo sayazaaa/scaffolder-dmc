@@ -170,7 +170,7 @@ def make_env(config, **overrides):
   # instance here. Environments with different interfaces can be converted
   # using `embodied.envs.from_gym.FromGym` and `embodied.envs.from_dm.FromDM`.
   suite, task = config.task.split('_', 1)
-  if 'gibbon' in env.lower():
+  if 'gibbon' in task.lower():
     try:
       import brachiation
     except Exception as e:
