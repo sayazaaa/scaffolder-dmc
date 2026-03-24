@@ -31,8 +31,9 @@ class Config(dict):
       filename.write(json.dumps(dict(self)))
     elif filename.suffix in ('.yml', '.yaml'):
       import ruamel.yaml as yaml
+      y = yaml.YAML(typ='safe', pure=True)
       with io.StringIO() as stream:
-        yaml.safe_dump(dict(self), stream)
+        y.dump(dict(self), stream)
         filename.write(stream.getvalue())
     else:
       raise NotImplementedError(filename.suffix)
@@ -44,7 +45,8 @@ class Config(dict):
       return cls(json.loads(filename.read_text()))
     elif filename.suffix in ('.yml', '.yaml'):
       import ruamel.yaml as yaml
-      return cls(yaml.safe_load(filename.read_text()))
+      y = yaml.YAML(typ='safe', pure=True)
+      return cls(y.load(filename.read_text()))
     else:
       raise NotImplementedError(filename.suffix)
 
