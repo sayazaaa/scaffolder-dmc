@@ -9,6 +9,7 @@ MUJOCO_LOG.TXT
 wandb/
 .vscode/
 logdir/
+results/
 .DS_Store
 .claude/
 .venv/
